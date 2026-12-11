@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $\\operatorname{hex}(n)$ be the regular hexagon of side length $n$ whose sides lie on lines of the unit triangular lattice.",
+      "id": "lattice-hexagon",
+      "lean_fragment": "let triangle : (ℤ × ℤ × Bool) → Set (ℝ × ℝ) := fun cell =>\n    let x : ℝ := (cell.1 : ℝ)\n    let y : ℝ := (cell.2.1 : ℝ)\n    {p | x ≤ p.1 ∧ p.1 ≤ x + 1 ∧ y ≤ p.2 ∧ p.2 ≤ y + 1 ∧\n      (if cell.2.2 = true then x + y + 1 ≤ p.1 + p.2 else p.1 + p.2 ≤ x + y + 1)}\n  let region : Finset (ℤ × ℤ × Bool) → Set (ℝ × ℝ) := fun cells =>\n    {p | ∃ cell ∈ cells, p ∈ triangle cell}\n  let hexagon : ℕ → Set (ℝ × ℝ) := fun n =>\n    {p | |p.1| ≤ (n : ℝ) ∧ |p.2| ≤ (n : ℝ) ∧ |p.1 + p.2| ≤ (n : ℝ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An admissible partition of $\\operatorname{hex}(n)$ is a finite family of at least two nonempty convex unions of unit lattice triangles, called convex polyiamonds.",
+      "id": "nonempty-convex-pieces",
+      "lean_fragment": "∃ (r : ℕ) (pieces : Fin r → Finset (ℤ × ℤ × Bool)),\n      2 ≤ r ∧\n      (∀ i : Fin r, (pieces i).Nonempty ∧ Convex ℝ (region (pieces i))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pieces have pairwise disjoint interiors, cover the hexagon, and are pairwise noncongruent under Euclidean plane isometries.",
+      "id": "interior-disjointness",
+      "lean_fragment": "(∀ i j : Fin r, i ≠ j → Disjoint (pieces i) (pieces j)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pieces have pairwise disjoint interiors, cover the hexagon, and are pairwise noncongruent under Euclidean plane isometries.",
+      "id": "hexagon-coverage",
+      "lean_fragment": "(⋃ i : Fin r, region (pieces i)) = hexagon n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The congruence test includes reflections.",
+      "id": "euclidean-isometries",
+      "lean_fragment": "let squaredDistance : (ℝ × ℝ) → (ℝ × ℝ) → ℝ := fun p q =>\n    let dx := p.1 - q.1\n    let dy := p.2 - q.2\n    dx ^ 2 + dx * dy + dy ^ 2\n  let congruent : Set (ℝ × ℝ) → Set (ℝ × ℝ) → Prop := fun a b =>\n    ∃ f : (ℝ × ℝ) ≃ (ℝ × ℝ),\n      (∀ p q : ℝ × ℝ, squaredDistance (f p) (f q) = squaredDistance p q) ∧\n        Set.image (fun p => f p) a = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pieces have pairwise disjoint interiors, cover the hexagon, and are pairwise noncongruent under Euclidean plane isometries.",
+      "id": "pairwise-noncongruence",
+      "lean_fragment": "(∀ i j : Fin r, i ≠ j →\n        ¬ congruent (region (pieces i)) (region (pieces j))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Measure each piece's area by its number of unit triangles. The defect is the largest piece area minus the smallest.",
+      "id": "area-and-defect",
+      "lean_fragment": "(∀ i j : Fin r, (pieces i).card ≤ (pieces j).card + C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Sophie Taeuber-Arp number $S_{\\triangle}(n)$ is the minimum defect over all admissible partitions of $\\operatorname{hex}(n)$.",
+      "id": "minimum-over-partitions",
+      "lean_fragment": "∃ (r : ℕ) (pieces : Fin r → Finset (ℤ × ℤ × Bool)),\n      2 ≤ r ∧\n      (∀ i : Fin r, (pieces i).Nonempty ∧ Convex ℝ (region (pieces i))) ∧\n      (∀ i j : Fin r, i ≠ j → Disjoint (pieces i) (pieces j)) ∧\n      (⋃ i : Fin r, region (pieces i)) = hexagon n ∧\n      (∀ i j : Fin r, i ≠ j →\n        ¬ congruent (region (pieces i)) (region (pieces j))) ∧\n      (∀ i j : Fin r, (pieces i).card ≤ (pieces j).card + C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a single nonnegative integer $C$ such that $S_{\\triangle}(n)\\le C$ for every integer $n\\ge 1$? In terms of partitions, the same bound $C$ must be attained or improved upon by some admissible partition at every side length. The number of pieces may depend on $n$.",
+      "id": "single-bound",
+      "lean_fragment": "∃ C : ℕ, ∀ n : ℕ, 1 ≤ n →\n    ∃ (r : ℕ) (pieces : Fin r → Finset (ℤ × ℤ × Bool)),\n      2 ≤ r ∧\n      (∀ i : Fin r, (pieces i).Nonempty ∧ Convex ℝ (region (pieces i))) ∧\n      (∀ i j : Fin r, i ≠ j → Disjoint (pieces i) (pieces j)) ∧\n      (⋃ i : Fin r, region (pieces i)) = hexagon n ∧\n      (∀ i j : Fin r, i ≠ j →\n        ¬ congruent (region (pieces i)) (region (pieces j))) ∧\n      (∀ i j : Fin r, (pieces i).card ≤ (pieces j).card + C)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fe857c781e39859fc2062e70b2cbbbe236e2871e",
+  "reading": {
+    "en": {
+      "contribution": "A resolution would determine whether one common bound on area spread can be achieved by some admissible partition at every positive integer side length. The number of pieces can vary with the side length.",
+      "credit": "Érika Roldán defined the Sophie Taeuber-Arp number and posed the bounded-defect question in her December two thousand twenty-six preprint. She gives a linear upper bound and finds a defect of at most two at infinitely many side lengths.",
+      "motivation": "The Sophie Taeuber-Arp problem asks how evenly a regular triangular-lattice hexagon can be divided into pairwise noncongruent convex polyiamonds. The bounded-defect question asks whether the best area spread can stay within one fixed bound as the side length grows.",
+      "statement": "For each positive integer $n$, let $\\operatorname{hex}(n)$ be the regular hexagon of side length $n$ whose sides lie on lines of the unit triangular lattice. An admissible partition of $\\operatorname{hex}(n)$ is a finite family of at least two nonempty convex unions of unit lattice triangles, called convex polyiamonds. The pieces have pairwise disjoint interiors, cover the hexagon, and are pairwise noncongruent under Euclidean plane isometries.\n\nMeasure each piece's area by its number of unit triangles. The defect is the largest piece area minus the smallest. The Sophie Taeuber-Arp number $S_{\\triangle}(n)$ is the minimum defect over all admissible partitions of $\\operatorname{hex}(n)$.\n\nDoes there exist a single nonnegative integer $C$ such that $S_{\\triangle}(n)\\le C$ for every integer $n\\ge 1$? In terms of partitions, the same bound $C$ must be attained or improved upon by some admissible partition at every side length. The number of pieces may depend on $n$.",
+      "title": "Is the Sophie Taeuber-Arp defect uniformly bounded?"
+    },
+    "zh": {
+      "contribution": "解答将确定能否为每个正整数边长选取一个合法剖分，使其面积极差都在同一个上界以内。所选剖分的块数可以随边长变化。",
+      "credit": "Érika Roldán 在二〇二六年十二月的预印本中定义了索菲·陶伯-阿尔普数并提出一致有界性问题。她给出了线性上界，以及在无穷多个边长亏量至多为二的结果。",
+      "motivation": "索菲·陶伯-阿尔普问题研究如何把三角格上的正六边形剖分成面积尽可能接近、两两不全等的凸多连三角形。这一问关注边长增大时最优面积极差是否始终受同一个常数控制。",
+      "statement": "对每个正整数 $n$，令 $\\operatorname{hex}(n)$ 为边长为 $n$、各边均在单位三角格格线上的正六边形。合法剖分由有限块组成，每块都是非空且凸的单位格三角形并集，称为凸多连三角形。剖分至少有两块，各块内部两两不交，并集为整个六边形，且任意两块在欧氏平面等距变换下均不全等。\n\n以每块包含的单位三角形数度量其面积。剖分的亏量是最大块面积与最小块面积之差。索菲·陶伯-阿尔普数 $S_{\\triangle}(n)$ 是 $\\operatorname{hex}(n)$ 的所有合法剖分的最小亏量。\n\n是否存在一个非负整数 $C$，使得对每个整数 $n\\ge 1$ 都有 $S_{\\triangle}(n)\\le C$？用剖分来表述，就是每个边长都存在亏量至多为同一个 $C$ 的合法剖分。块数可以随 $n$ 变化。",
+      "title": "索菲·陶伯-阿尔普亏量是否一致有界？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-182158-A14E-SophieTaeuberArpUniformDefectBound",
+  "review_scope": {
+    "boundary_cases": "Side length one and bound zero are within the respective domains. Side length zero is excluded. Pieces may share edges and vertices. Euclidean congruence includes reflection.",
+    "correspondence": {
+      "conclusion": "There is one nonnegative integer bound such that each positive side length admits a partition whose area spread is at most that bound.",
+      "correspondence": "The all-pairs cardinality comparison is equivalent to the area spread bound. The least natural-valued defect is attained, so a bounded minimum is equivalent to existence of a bounded witness.",
+      "definitions": "Whole triangular cells in a unit sixty-degree axial basis encode the convex polyiamonds. Their cardinalities give the source areas, and the transported squared metric gives Euclidean congruence.",
+      "hypotheses": "The side length is a positive integer. A finite family of at least two nonempty convex pieces covers the hexagon, has pairwise disjoint interiors, and has pairwise noncongruent pieces.",
+      "reviewer": "site-review-FQuHe-mHehGz4-4qQrR1qYzqYybw1dFLZ1UAq4O3jUs",
+      "scope": "The target uses all admissible piece counts as in Definition One dot One and states the affirmative proposition of Question Ten dot Two. The pinned paper leaves the answer open.",
+      "source_statement": "Roldán’s Question Ten dot Two on page thirty-five asks for a universal upper bound on the Sophie Taeuber-Arp number defined on page two."
+    },
+    "dependencies": "The mathematical correspondence uses the page two definitions, the cited nonemptiness witnesses, the axial coordinate map and the existence of a least element of a nonempty set of natural numbers. The frozen target imports Mathlib.",
+    "domains": "Lengths, bound and piece counts are natural numbers with positive side length and at least two pieces. Lattice cells use two integer coordinates and an orientation. Their closed regions live in the real axial plane.",
+    "nonvacuity": "Table Two on page thirty gives three pieces of areas one, two and three at side length one. Corollary Two dot Four on page ten provides an admissible offset cut at every greater side length. Each attained defect is a natural number.",
+    "preparer": "site-publication-fe857c781e39859fc2062e70b2cbbbe236e2871e",
+    "reviewer": "site-review-FQuHe-mHehGz4-4qQrR1qYzqYybw1dFLZ1UAq4O3jUs",
+    "source_sha256": "e6024ebc3755ef83d036c03acb8babfa4b4be71fc321cb63563c49e971943181",
+    "target_digest": "cfc8e6a4fd4d61337d504c92724ff93b431ce4911660e025bef0867d462210e4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Érika Roldán"
+    ],
+    "locator": "Section Ten, Question Ten dot Two, page thirty-five.",
+    "path": "README.md",
+    "prior_credit": "Érika Roldán posed the bounded-defect question and defined the Sophie Taeuber-Arp number in the same paper.",
+    "revision": "fe857c781e39859fc2062e70b2cbbbe236e2871e",
+    "sha256": "e6024ebc3755ef83d036c03acb8babfa4b4be71fc321cb63563c49e971943181"
+  },
+  "source_digest": "e6024ebc3755ef83d036c03acb8babfa4b4be71fc321cb63563c49e971943181",
+  "sources": {
+    "README.md": {
+      "sha256": "e6024ebc3755ef83d036c03acb8babfa4b4be71fc321cb63563c49e971943181"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let triangle : (ℤ × ℤ × Bool) → Set (ℝ × ℝ) := fun cell =>\n    let x : ℝ := (cell.1 : ℝ)\n    let y : ℝ := (cell.2.1 : ℝ)\n    {p | x ≤ p.1 ∧ p.1 ≤ x + 1 ∧ y ≤ p.2 ∧ p.2 ≤ y + 1 ∧\n      (if cell.2.2 = true then x + y + 1 ≤ p.1 + p.2 else p.1 + p.2 ≤ x + y + 1)}\n  let region : Finset (ℤ × ℤ × Bool) → Set (ℝ × ℝ) := fun cells =>\n    {p | ∃ cell ∈ cells, p ∈ triangle cell}\n  let hexagon : ℕ → Set (ℝ × ℝ) := fun n =>\n    {p | |p.1| ≤ (n : ℝ) ∧ |p.2| ≤ (n : ℝ) ∧ |p.1 + p.2| ≤ (n : ℝ)}\n  let squaredDistance : (ℝ × ℝ) → (ℝ × ℝ) → ℝ := fun p q =>\n    let dx := p.1 - q.1\n    let dy := p.2 - q.2\n    dx ^ 2 + dx * dy + dy ^ 2\n  let congruent : Set (ℝ × ℝ) → Set (ℝ × ℝ) → Prop := fun a b =>\n    ∃ f : (ℝ × ℝ) ≃ (ℝ × ℝ),\n      (∀ p q : ℝ × ℝ, squaredDistance (f p) (f q) = squaredDistance p q) ∧\n        Set.image (fun p => f p) a = b\n  ∃ C : ℕ, ∀ n : ℕ, 1 ≤ n →\n    ∃ (r : ℕ) (pieces : Fin r → Finset (ℤ × ℤ × Bool)),\n      2 ≤ r ∧\n      (∀ i : Fin r, (pieces i).Nonempty ∧ Convex ℝ (region (pieces i))) ∧\n      (∀ i j : Fin r, i ≠ j → Disjoint (pieces i) (pieces j)) ∧\n      (⋃ i : Fin r, region (pieces i)) = hexagon n ∧\n      (∀ i j : Fin r, i ≠ j →\n        ¬ congruent (region (pieces i)) (region (pieces j))) ∧\n      (∀ i j : Fin r, (pieces i).card ≤ (pieces j).card + C)\n",
+    "state": "preparing",
+    "target_digest": "cfc8e6a4fd4d61337d504c92724ff93b431ce4911660e025bef0867d462210e4"
+  },
+  "target_id": "proposition"
+}

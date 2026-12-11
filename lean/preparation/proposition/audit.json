@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The central hexagon at side length one comprises six cells. The outer quantifier excludes side length zero.",
+      "clause": "lattice-hexagon",
+      "conclusion": "In the unit sixty-degree basis the three strips give a regular hexagon. Each of its six edges has the stated length.",
+      "definitions": "The two orientations split a unit axial parallelogram on its constant-sum diagonal. Three closed strips define the hexagon.",
+      "dependencies": "The geometry uses two unit basis vectors at sixty degrees. The three lattice directions are parallel to the two vectors and their difference.",
+      "hypotheses": "The side length is a positive integer, and each side lies on a line of the unit triangular lattice.",
+      "nonvacuity": "Integer strip boundaries tile the resulting nonempty positive-side hexagon by whole cells.",
+      "quantifiers": "Each integer coordinate pair has two cell orientations. The hexagon is defined for each natural side length.",
+      "scope_and_credit": "The definition of the hexagon in the paragraph before Roldán’s Definition One dot One gives this model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound on the number of pieces excludes the empty family and the one-piece trivial partition. Single triangles can be pieces.",
+      "clause": "nonempty-convex-pieces",
+      "conclusion": "The family with the other partition predicates represents precisely a finite partition into convex polyiamonds.",
+      "definitions": "A piece is the closed union of a finite set of triangular cells. The axial linear map preserves convexity.",
+      "dependencies": "The region construction supplies the point set for the convexity predicate, and the finite index type ranges over the chosen number of pieces.",
+      "hypotheses": "The finite set must contain a unit cell and its closed union must be convex, so the piece is a convex polygon with positive area.",
+      "nonvacuity": "Table Two gives an admissible three-piece partition at side length one. Corollary Two dot Four gives two pieces from side length two onward.",
+      "quantifiers": "For each side length there is a finite indexed family with at least two members. Every member is tested for nonemptiness and convexity.",
+      "scope_and_credit": "Roldán’s definition of a convex polyiamond and Definition One dot One specify the piece geometry and minimum count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two pieces can share one or more edges or vertices. Repeated indices are outside this test.",
+      "clause": "interior-disjointness",
+      "conclusion": "A common cell gives open overlap. An open overlap contains a point off the lattice lines and therefore a cell present in both pieces.",
+      "definitions": "The target prohibits a shared whole triangular cell. Distinct cells of the tessellation meet only on faces.",
+      "dependencies": "The equivalence uses the whole-cell representation and uniqueness of the cell containing a point off the lattice lines.",
+      "hypotheses": "Both regions are unions of whole closed cells of the same triangular lattice.",
+      "nonvacuity": "Lattice lines have empty interior, so every nonempty open overlap meets the interior of a unit cell.",
+      "quantifiers": "The disjointness test applies to every pair of distinct indices of the chosen partition.",
+      "scope_and_credit": "Pairwise disjoint interiors are part of Roldán’s partition definition immediately before Definition One dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Outer boundary points must be covered. Shared interior edges and vertices may be in multiple closed regions.",
+      "clause": "hexagon-coverage",
+      "conclusion": "Set equality imposes both coverage of the hexagon and containment of all pieces within it.",
+      "definitions": "The left side combines all closed piece regions. The right side is the closed hexagon in axial coordinates.",
+      "dependencies": "The equality uses the same region definition for every piece and the strip-defined hexagon for the chosen side length.",
+      "hypotheses": "The union equality and the separate pairwise interior condition jointly express a partition of the entire hexagon.",
+      "nonvacuity": "The published examples cover all unit cells at the positive side lengths cited, and thus cover their closed union.",
+      "quantifiers": "The indexed union ranges over every piece in the family chosen for the current side length.",
+      "scope_and_credit": "The requirement to have union equal to the hexagon comes directly from Roldán’s partition definition on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distance formula gives zero for repeated points. Reflections and all orientation-preserving plane isometries are permitted.",
+      "clause": "euclidean-isometries",
+      "conclusion": "Conjugation by the axial map yields exactly the Euclidean plane isometries, including orientation-reversing isometries.",
+      "definitions": "The two unit axial directions have inner product one half. The squared distance is the two coordinate squares plus their product.",
+      "dependencies": "The linear coordinate map identifies the axial quadratic form with the standard Euclidean squared metric.",
+      "hypotheses": "The bijection preserves nonnegative Euclidean distance through preservation of its square and maps the first region onto the second.",
+      "nonvacuity": "The identity isometry witnesses congruence of each region to itself within the admissible class of maps.",
+      "quantifiers": "Congruence quantifies over plane bijections and checks the squared distance of every pair of points.",
+      "scope_and_credit": "Page two uses an isometry of the plane to define congruence, so its scope includes reflections.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distinct-index hypothesis permits self-congruence and keeps it outside the pairwise test.",
+      "clause": "pairwise-noncongruence",
+      "conclusion": "Copies of the same shape in different locations and mirror images are excluded. Equal-area pieces of different shapes are allowed.",
+      "definitions": "The predicate forbids a global isometry carrying the entire first region onto the second.",
+      "dependencies": "The condition uses the global metric and region-image definitions of congruence and the indexed family.",
+      "hypotheses": "Each pair belongs to one lattice partition. Congruence is tested in the ambient Euclidean plane.",
+      "nonvacuity": "The cut of Corollary Two dot Four has unequal piece areas, which certify noncongruence at every side length from two onward.",
+      "quantifiers": "All pairs of distinct piece indices are tested. This covers every unordered pair of different pieces.",
+      "scope_and_credit": "Pairwise noncongruence is an explicit part of the scope of Definition One dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal areas satisfy the comparison at every nonnegative bound. A zero bound forces equality of all areas.",
+      "clause": "area-and-defect",
+      "conclusion": "The extremal difference is at most the bound exactly when each first area is at most the second area plus the bound.",
+      "definitions": "Cardinality counts one unit per triangular cell. The defect is the largest area minus the smallest.",
+      "dependencies": "The area count uses the same whole cells as the partition and the source unit of one per triangular cell.",
+      "hypotheses": "The finite family is nonempty and has at least two pieces, so both extreme areas are attained.",
+      "nonvacuity": "Table Two gives areas one, two and three for the side-one witness, so the spread at that witness is two.",
+      "quantifiers": "The area inequality compares all ordered pairs, including a pair attaining the largest and smallest areas.",
+      "scope_and_credit": "Roldán defines this area unit and maximum-minus-minimum defect on page two before Definition One dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum exists at side length one as well as at larger side lengths. Definition One dot One allows any number of pieces from two upward.",
+      "clause": "minimum-over-partitions",
+      "conclusion": "An attained minimum at most the bound gives a witness. Any admissible witness within the bound implies that the minimum is within it.",
+      "definitions": "At each fixed side length the minimum is the least member of the set of the attained nonnegative integer defects.",
+      "dependencies": "The equivalence uses the nonemptiness witnesses and the natural-number area spread, along with the all-pairs comparison.",
+      "hypotheses": "The admissible set is nonempty by Table Two at side length one and Corollary Two dot Four at every greater side length.",
+      "nonvacuity": "A nonempty set of natural defects has a least member by well-ordering. Its membership certifies existence of an attaining partition.",
+      "quantifiers": "The witness ranges over every choice of finite piece count and every family satisfying all admissibility conditions.",
+      "scope_and_credit": "Roldán’s Definition One dot One takes the minimum over admissible partitions with all allowed piece counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes side length one and a bound of zero. The piece count can vary with the side length.",
+      "clause": "single-bound",
+      "conclusion": "The target states the affirmative proposition. Its negation asks for a positive side length defeating each candidate bound over all admissible partitions.",
+      "definitions": "The proposed constant bounds the nonnegative integer area spread. A real upper bound can be rounded up to a nonnegative integer.",
+      "dependencies": "This quantifier order and the existence of an attained minimum give the exact witness formulation of the universal upper bound.",
+      "hypotheses": "Each side length satisfies the positive-side premise and its witness satisfies all partition conditions.",
+      "nonvacuity": "The published witnesses make the minimum meaningful for every positive side length. The uniform claim is open in the pinned paper.",
+      "quantifiers": "One natural bound is chosen first, then every positive side length is tested with its own choice of pieces and piece count.",
+      "scope_and_credit": "Érika Roldán posed the question independently in Question Ten dot Two on page thirty-five. Conjecture Six dot Three concerns exactly three pieces.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "98068ace537941e71c0e89ff58053a0928376ea2c17832c3bff3911744f837cb",
+  "repository": "lean4human/L4H-20261211-182158-A14E-SophieTaeuberArpUniformDefectBound",
+  "reviewer_operation": "site-review-FQuHe-mHehGz4-4qQrR1qYzqYybw1dFLZ1UAq4O3jUs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement carries all conditions of the definitions on page two and the full universal-bound question on page thirty-five. Whole triangular cells encode convex lattice polygons, disjoint interiors and exact hexagon coverage. The transported metric retains all Euclidean plane isometries, and piece cardinalities retain the area unit and defect. Admissible partitions exist for every positive integer side length, so a least defect is attained. Choosing a single bound before every side length, with a fresh admissible partition at each length, gives exactly boundedness of the original minimum over all piece counts.",
+  "source_digest": "e6024ebc3755ef83d036c03acb8babfa4b4be71fc321cb63563c49e971943181",
+  "target_id": "proposition"
+}

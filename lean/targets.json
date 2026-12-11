@@ -24,6 +24,30 @@
           "value": "解答将确定边长增长时，合法剖分的最小面积极差能否由同一个常数控制。"
         }
       },
+      "review": {
+        "boundary_cases": "Side length one and bound zero are within the respective domains. Side length zero is excluded. Pieces may share edges and vertices. Euclidean congruence includes reflection.",
+        "correspondence": {
+          "conclusion": "There is one nonnegative integer bound such that each positive side length admits a partition whose area spread is at most that bound.",
+          "correspondence": "The all-pairs cardinality comparison is equivalent to the area spread bound. The least natural-valued defect is attained, so a bounded minimum is equivalent to existence of a bounded witness.",
+          "definitions": "Whole triangular cells in a unit sixty-degree axial basis encode the convex polyiamonds. Their cardinalities give the source areas, and the transported squared metric gives Euclidean congruence.",
+          "hypotheses": "The side length is a positive integer. A finite family of at least two nonempty convex pieces covers the hexagon, has pairwise disjoint interiors, and has pairwise noncongruent pieces.",
+          "reviewer": "site-review-FQuHe-mHehGz4-4qQrR1qYzqYybw1dFLZ1UAq4O3jUs",
+          "scope": "The target uses all admissible piece counts as in Definition One dot One and states the affirmative proposition of Question Ten dot Two. The pinned paper leaves the answer open.",
+          "source_statement": "Roldán’s Question Ten dot Two on page thirty-five asks for a universal upper bound on the Sophie Taeuber-Arp number defined on page two."
+        },
+        "dependencies": "The mathematical correspondence uses the page two definitions, the cited nonemptiness witnesses, the axial coordinate map and the existence of a least element of a nonempty set of natural numbers. The frozen target imports Mathlib.",
+        "domains": "Lengths, bound and piece counts are natural numbers with positive side length and at least two pieces. Lattice cells use two integer coordinates and an orientation. Their closed regions live in the real axial plane.",
+        "evidence": {
+          "audit_sha256": "3e23fb4e43281647bca6412590dac905846b3ef274ef8128ff09f28c552e3c10",
+          "owner_pull_request": 1,
+          "proposal_sha256": "98068ace537941e71c0e89ff58053a0928376ea2c17832c3bff3911744f837cb"
+        },
+        "nonvacuity": "Table Two on page thirty gives three pieces of areas one, two and three at side length one. Corollary Two dot Four on page ten provides an admissible offset cut at every greater side length. Each attained defect is a natural number.",
+        "preparer": "site-publication-fe857c781e39859fc2062e70b2cbbbe236e2871e",
+        "reviewer": "site-review-FQuHe-mHehGz4-4qQrR1qYzqYybw1dFLZ1UAq4O3jUs",
+        "source_sha256": "e6024ebc3755ef83d036c03acb8babfa4b4be71fc321cb63563c49e971943181",
+        "target_digest": "cfc8e6a4fd4d61337d504c92724ff93b431ce4911660e025bef0867d462210e4"
+      },
       "source": {
         "authors": [
           "Érika Roldán"
@@ -34,7 +58,7 @@
         "revision": "fe857c781e39859fc2062e70b2cbbbe236e2871e",
         "sha256": "e6024ebc3755ef83d036c03acb8babfa4b4be71fc321cb63563c49e971943181"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cfc8e6a4fd4d61337d504c92724ff93b431ce4911660e025bef0867d462210e4"
     }
   }
